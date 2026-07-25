@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>У ВІТЬКА— Автошкола</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt: #131417;
+    --asphalt-2: #1c1e23;
+    --brand-red: #c81e2c;
+    --concrete: #eef0f2;
+    --concrete-2: #e1e3e6;
+    --steel: #4b4d55;
+    --signal-red: #ef3b45;
+    --white: #f7f7f8;
+    --ink: #131417;
+    --muted: #6c6e75;
+    --radius: 14px;
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: var(--font-body);
+    background: var(--concrete);
+    color: var(--ink);
+    overflow-x:hidden;
+  }
+  img, svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  .container{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  h1,h2,h3,h4{
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+  }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--signal-red);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 22px;
+    height: 2px;
+    background: var(--signal-red);
+    display:inline-block;
+  }
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 15px 28px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--white);
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition: transform .25s ease, background .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn.ghost{
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(255,255,255,0.4);
+  }
+  .btn.ghost:hover{ border-color: var(--signal-red); color: var(--signal-red); }
+  .btn.dark-ghost{
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .btn.dark-ghost:hover{ background: var(--ink); color: var(--white); }
+  .btn.yellow{
+    background: var(--brand-red);
+    border-color: var(--brand-red);
+    color: var(--white);
+  }
+  .btn.yellow:hover{ background: #a71822; border-color: #a71822; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 100;
+    padding: 18px 0;
+    transition: background .3s ease, padding .3s ease, box-shadow .3s ease;
+  }
+  header.scrolled{
+    background: rgba(27,29,34,0.92);
+    backdrop-filter: blur(8px);
+    padding: 12px 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--white);
+    letter-spacing: 0.03em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .logo span{ color: var(--signal-red); }
+  .nav-links{
+    display:flex;
+    gap: 30px;
+    align-items:center;
+  }
+  .nav-links a{
+    font-size: 14px;
+    color: rgba(255,255,255,0.78);
+    transition: color .2s ease;
+    position:relative;
+  }
+  .nav-links a:hover{ color: var(--white); }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    bottom:-6px; left:0;
+    width:0; height:2px;
+    background: var(--signal-red);
+    transition: width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .burger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding: 6px;
+  }
+  .burger span{
+    width: 26px; height: 2px;
+    background: var(--white);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    min-height: 100vh;
+    background: var(--asphalt);
+    color: var(--white);
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    padding-top: 100px;
+  }
+  .hero-road{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity: 0.9;
+  }
+  .hero .container{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items:center;
+    width:100%;
+  }
+  .hero h1{
+    font-size: clamp(40px, 6vw, 76px);
+    margin-bottom: 22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color: var(--signal-red);
+  }
+  .hero p.lead{
+    font-size: 17px;
+    color: rgba(255,255,255,0.72);
+    max-width: 480px;
+    margin-bottom: 34px;
+    line-height:1.6;
+  }
+  .hero-cta{
+    display:flex;
+    gap: 16px;
+    flex-wrap:wrap;
+    margin-bottom: 46px;
+  }
+  .hero-stats{
+    display:flex;
+    gap: 36px;
+    flex-wrap:wrap;
+  }
+  .hero-stats .stat b{
+    font-family: var(--font-display);
+    font-size: 30px;
+    color: var(--signal-red);
+    display:block;
+  }
+  .hero-stats .stat span{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .hero-panel{
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 26px;
+    backdrop-filter: blur(6px);
+  }
+  .dash{
+    display:flex;
+    justify-content:center;
+    margin-bottom: 18px;
+  }
+  .dash-caption{
+    text-align:center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+  }
+  .dash-caption b{ color: var(--signal-red); font-size:14px; }
+  .hero-panel ul{
+    margin-top: 20px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .hero-panel li{
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+  .hero-panel li::before{
+    content:"›";
+    color: var(--signal-red);
+    font-weight:700;
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index:2;
+    font-family: var(--font-mono);
+    font-size:11px;
+    color: rgba(255,255,255,0.5);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .scroll-cue .line{
+    width:1px; height:36px;
+    background: linear-gradient(rgba(255,255,255,0.6), transparent);
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine{
+    0%{ transform: scaleY(0); transform-origin: top; }
+    50%{ transform: scaleY(1); transform-origin: top; }
+    51%{ transform-origin: bottom; }
+    100%{ transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ---------- TICKER ---------- */
+  .ticker-strip{
+    background: var(--brand-red);
+    color: var(--white);
+    padding: 13px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    border-top: 2px dashed rgba(255,255,255,0.35);
+    border-bottom: 2px dashed rgba(255,255,255,0.35);
+  }
+  .ticker-track{
+    display:inline-flex;
+    gap: 40px;
+    animation: ticker 22s linear infinite;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ticker-track span{ display:flex; align-items:center; gap:40px; }
+  @keyframes ticker{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{ padding: 110px 0; position:relative; }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap: 30px;
+    margin-bottom: 60px;
+    flex-wrap:wrap;
+  }
+  .section-head h2{ font-size: clamp(30px, 4vw, 46px); }
+  .section-head p{
+    max-width: 380px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height:1.6;
+  }
+  .reveal{
+    opacity:0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform: translateY(0);
+  }
+
+  /* ---------- FEATURES ---------- */
+  .features{ background: var(--white); }
+  .feat-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feat-card{
+    background: var(--concrete);
+    border-radius: var(--radius);
+    padding: 30px;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .feat-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(27,29,34,0.10);
+  }
+  .feat-icon{
+    width: 46px; height:46px;
+    margin-bottom: 20px;
+  }
+  .feat-card h3{
+    font-size: 18px;
+    margin-bottom: 10px;
+    text-transform:none;
+    letter-spacing:0;
+  }
+  .feat-card p{
+    font-size: 14px;
+    color: var(--muted);
+    line-height:1.6;
+  }
+
+  /* gauges */
+  .gauge-row{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+  .gauge-card{
+    background: var(--asphalt);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align:center;
+    color: var(--white);
+  }
+  .gauge-card svg{ margin: 0 auto 14px; }
+  .gauge-num{
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--signal-red);
+  }
+  .gauge-label{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-top: 6px;
+  }
+
+  /* ---------- INSTRUCTORS ---------- */
+  .instructors{ background: var(--concrete-2); }
+  .instr-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .instr-card{
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow:hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .instr-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 20px 44px rgba(27,29,34,0.14);
+  }
+  .instr-photo{
+    aspect-ratio: 4/5;
+    position:relative;
+    background: linear-gradient(150deg, var(--steel), var(--asphalt));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: rgba(255,255,255,0.85);
+    overflow:hidden;
+  }
+  .instr-photo .initials{
+    font-family: var(--font-display);
+    font-size: 46px;
+    color: rgba(255,255,255,0.92);
+    letter-spacing: 0.05em;
+  }
+  .instr-photo .cam-tag{
+    position:absolute;
+    bottom: 12px; left: 12px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background: rgba(0,0,0,0.35);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color: rgba(255,255,255,0.85);
+  }
+  .instr-photo .cam-tag svg{ width:12px; height:12px; }
+  .instr-badge{
+    position:absolute;
+    top: 12px; right: 12px;
+    background: var(--brand-red);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight:700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    letter-spacing:0.04em;
+  }
+  .instr-info{ padding: 20px; }
+  .instr-info h3{
+    font-size: 17px;
+    text-transform: none;
+    letter-spacing:0;
+    margin-bottom: 4px;
+  }
+  .instr-info .role{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--signal-red);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+  }
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 6px;
+  }
+  .chip{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    background: var(--concrete);
+    padding: 5px 9px;
+    border-radius: 6px;
+    color: var(--ink);
+  }
+
+  /* ---------- FLEET ---------- */
+  .fleet{ background: var(--white); }
+  .fleet-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .car-card{
+    border: 1.5px solid var(--concrete-2);
+    border-radius: var(--radius);
+    overflow:hidden;
+    transition: transform .3s ease, border-color .3s ease;
+  }
+  .car-card:hover{
+    transform: translateY(-6px);
+    border-color: var(--signal-red);
+  }
+  .car-photo{
+    aspect-ratio: 16/10;
+    background: var(--concrete);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .car-photo svg{ width: 62%; }
+  .car-tag{
+    position:absolute;
+    top:12px; left:12px;
+    background: var(--ink);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .car-info{ padding: 18px 20px 22px; }
+  .car-info h3{
+    font-size: 16px;
+    text-transform:none;
+    letter-spacing:0;
+    margin-bottom: 10px;
+  }
+  .car-specs{
+    display:flex;
+    flex-direction:column;
+    gap: 6px;
+  }
+  .car-specs div{
+    display:flex;
+    justify-content:space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+  .car-specs div b{ color: var(--ink); font-weight:700; }
+
+  /* ---------- PROCESS ---------- */
+  .process{ background: var(--asphalt); color: var(--white); }
+  .process .section-head p{ color: rgba(255,255,255,0.6); }
+  .process-line{
+    position:relative;
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .process-line::before{
+    content:"";
+    position:absolute;
+    top: 26px; left: 0; right:0;
+    height: 2px;
+    background-image: repeating-linear-gradient(90deg, var(--signal-red) 0 22px, transparent 22px 40px);
+  }
+  .step{
+    position:relative;
+    padding-top: 60px;
+  }
+  .step-num{
+    position:absolute;
+    top:0; left:0;
+    width: 52px; height:52px;
+    border-radius:50%;
+    background: var(--brand-red);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:2;
+  }
+  .step h3{
+    font-size: 17px;
+    text-transform:none;
+    letter-spacing:0;
+    margin-bottom: 8px;
+  }
+  .step p{
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.6);
+    line-height:1.6;
+  }
+
+  /* ---------- PRICING ---------- */
+  .pricing{ background: var(--concrete); }
+  .price-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .price-card{
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 34px 30px;
+    display:flex;
+    flex-direction:column;
+    border: 2px solid transparent;
+  }
+  .price-card.popular{
+    border-color: var(--brand-red);
+    background: var(--asphalt);
+    color: var(--white);
+    transform: scale(1.04);
+  }
+  .price-card.popular .price-desc, .price-card.popular .price-feat{ color: rgba(255,255,255,0.65); }
+  .price-tag{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color: var(--signal-red);
+    margin-bottom: 10px;
+  }
+  .price-card.popular .price-tag{ color: var(--signal-red); }
+  .price-card h3{
+    font-size: 22px;
+    text-transform:none;
+    letter-spacing:0;
+    margin-bottom: 6px;
+  }
+  .price-desc{
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+  .price-amount{
+    font-family: var(--font-display);
+    font-size: 38px;
+    margin-bottom: 22px;
+  }
+  .price-amount span{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform:none;
+    color: var(--muted);
+  }
+  .price-feat{
+    display:flex;
+    flex-direction:column;
+    gap: 11px;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    flex:1;
+  }
+  .price-feat li{ display:flex; gap:9px; align-items:flex-start; }
+  .price-feat li::before{ content:"✓"; color: var(--signal-red); font-weight:700; }
+  .price-card.popular .price-feat li::before{ color: var(--signal-red); }
+  .price-card .btn{ width:100%; justify-content:center; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi{ background: var(--white); }
+  .testi-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testi-card{
+    background: var(--concrete);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+  .stars{ color: var(--signal-red); letter-spacing:2px; margin-bottom: 14px; font-size:15px; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.2)); }
+  .testi-card p{
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .testi-who{ display:flex; align-items:center; gap:12px; }
+  .testi-avatar{
+    width:38px; height:38px;
+    border-radius:50%;
+    background: var(--steel);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--font-mono);
+    font-size:12px;
+    font-weight:700;
+  }
+  .testi-who b{ font-size:13.5px; display:block; }
+  .testi-who span{ font-size:12px; color: var(--muted); }
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    background: linear-gradient(120deg, var(--asphalt) 0%, #2b1013 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    margin: 0 24px;
+    padding: 60px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap: 30px;
+    flex-wrap:wrap;
+    color: var(--white);
+  }
+  .cta-banner h2{
+    font-size: clamp(26px, 3.6vw, 40px);
+    max-width: 560px;
+    color: var(--white);
+  }
+  .cta-banner p{ font-size:14px; color: rgba(255,255,255,0.65); margin-top:10px; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    background: var(--asphalt);
+    color: rgba(255,255,255,0.7);
+    padding: 90px 0 30px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+  .footer-grid h4{
+    color: var(--white);
+    font-size: 13px;
+    text-transform:uppercase;
+    margin-bottom: 18px;
+    letter-spacing:0.05em;
+  }
+  .footer-grid ul{ display:flex; flex-direction:column; gap:10px; }
+  .footer-grid a{ font-size:13.5px; transition:color .2s; }
+  .footer-grid a:hover{ color: var(--signal-red); }
+  .footer-logo{
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+  .footer-logo span{ color: var(--signal-red); }
+  footer .lead-small{ font-size:13.5px; max-width:280px; line-height:1.6; }
+  .footer-bottom{
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 24px;
+    display:flex;
+    justify-content:space-between;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px){
+    .hero .container{ grid-template-columns: 1fr; }
+    .hero-panel{ max-width: 460px; }
+    .feat-grid{ grid-template-columns: repeat(2,1fr); }
+    .gauge-row{ grid-template-columns: repeat(2,1fr); }
+    .instr-grid{ grid-template-columns: repeat(2,1fr); }
+    .fleet-grid{ grid-template-columns: repeat(2,1fr); }
+    .process-line{ grid-template-columns: repeat(2,1fr); row-gap:50px; }
+    .process-line::before{ display:none; }
+    .price-grid{ grid-template-columns: 1fr; max-width:420px; margin:0 auto; }
+    .price-card.popular{ transform:none; order:-1; }
+    .testi-grid{ grid-template-columns: 1fr; }
+    .footer-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px){
+    .nav-links{ display:none; }
+    .burger{ display:flex; }
+    .feat-grid, .gauge-row, .instr-grid, .fleet-grid{ grid-template-columns: 1fr; }
+    section{ padding: 70px 0; }
+    .cta-banner{ padding: 40px 26px; margin: 0 14px; }
+    .footer-grid{ grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#top" class="logo">У ВІТЬ<span>КА</span></a>
+      <div class="nav-links">
+        <a href="#pro">Про нас</a>
+        <a href="#perevagy">Переваги</a>
+        <a href="#instruktory">Інструктори</a>
+        <a href="#avtopark">Автопарк</a>
+        <a href="#ciny">Ціни</a>
+        <a href="#kontakty">Контакти</a>
+      </div>
+      <a href="#kontakty" class="btn ghost" style="display:inline-flex">Записатись</a>
+      <button class="burger" id="burger"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="hero-road" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1b1d22"/>
+        <stop offset="1" stop-color="#2a2d35"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="url(#skyFade)"/>
+    <polygon points="0,800 500,330 700,330 1200,800" fill="#2c2f37"/>
+    <polygon points="560,330 640,330 900,800 300,800" fill="#33363e"/>
+    <g stroke="#d81f2a" stroke-width="10" stroke-linecap="round" opacity="0.85">
+      <line x1="600" y1="335" x2="600" y2="420" stroke-dasharray="18 22">
+        <animate attributeName="y1" values="335;800" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="420;800" dur="1.8s" repeatCount="indefinite"/>
+      </line>
+    </g>
+    <line x1="600" y1="330" x2="600" y2="800" stroke="#d81f2a" stroke-width="6" stroke-dasharray="26 30" opacity="0.9">
+      <animate attributeName="stroke-dashoffset" values="0;56" dur="0.9s" repeatCount="indefinite"/>
+    </line>
+  </svg>
+
+  <div class="container">
+    <div class="hero-left">
+      <p class="eyebrow">Автошкола нового покоління</p>
+      <h1>Кермуй впевнено<br>з <em>першого</em> дня</h1>
+      <p class="lead">Індивідуальні інструктори, сучасні авто з подвійним керуванням і навчання, побудоване під ваш темп — а не навпаки.</p>
+      <div class="hero-cta">
+        <a href="#kontakty" class="btn yellow">Записатись на пробний урок</a>
+        <a href="#instruktory" class="btn ghost">Познайомитись з інструкторами</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>12</b><span>років на ринку</span></div>
+        <div class="stat"><b>87%</b><span>здають з 1 разу</span></div>
+        <div class="stat"><b>6</b><span>авто в парку</span></div>
+        <div class="stat"><b>1400+</b><span>випускників</span></div>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="dash">
+        <svg width="150" height="90" viewBox="0 0 150 90">
+          <path d="M15 80 A60 60 0 0 1 135 80" stroke="rgba(255,255,255,0.15)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M15 80 A60 60 0 0 1 108 30" stroke="#d81f2a" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <text x="75" y="65" text-anchor="middle" fill="#fdfcf9" font-family="Oswald" font-size="24" font-weight="600">87%</text>
+        </svg>
+      </div>
+      <p class="dash-caption">Наші учні здають іспит в сервісному центрі МВС <b>з першого разу</b></p>
+      <ul>
+        <li>Безкоштовна теорія в мобільному додатку</li>
+        <li>Гнучкий графік — заняття ввечері та у вихідні</li>
+        <li>Автомобілі з відеореєстратором для розбору помилок</li>
+        <li>Перездача теорії — безкоштовно</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Гортайте</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>
+      КАТЕГОРІЯ B &nbsp;•&nbsp; КАТЕГОРІЯ A &nbsp;•&nbsp; АВТОМАТ ТА МЕХАНІКА &nbsp;•&nbsp; ІНДИВІДУАЛЬНИЙ ГРАФІК &nbsp;•&nbsp; ОНЛАЙН ТЕОРІЯ &nbsp;•&nbsp; ПОДВІЙНЕ КЕРУВАННЯ &nbsp;•&nbsp;
+    </span>
+    <span>
+      КАТЕГОРІЯ B &nbsp;•&nbsp; КАТЕГОРІЯ A &nbsp;•&nbsp; АВТОМАТ ТА МЕХАНІКА &nbsp;•&nbsp; ІНДИВІДУАЛЬНИЙ ГРАФІК &nbsp;•&nbsp; ОНЛАЙН ТЕОРІЯ &nbsp;•&nbsp; ПОДВІЙНЕ КЕРУВАННЯ &nbsp;•&nbsp;
+    </span>
+  </div>
+</div>
+
+<section class="features" id="perevagy">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Чому «У ВІТЬКА»</p>
+        <h2>Навчання, побудоване<br>на довірі та практиці</h2>
+      </div>
+      <p>Ми прибрали все зайве: жодних черг за розкладом, жодних застарілих авто, жодної теорії "для галочки".</p>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 48 48" fill="none"><rect x="6" y="18" width="36" height="16" rx="4" stroke="#1b1d22" stroke-width="2.2"/><circle cx="14" cy="36" r="4" stroke="#1b1d22" stroke-width="2.2"/><circle cx="34" cy="36" r="4" stroke="#1b1d22" stroke-width="2.2"/><path d="M10 18 L16 8 H32 L38 18" stroke="#1b1d22" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <h3>Подвійне керування</h3>
+        <p>Кожен автомобіль обладнаний дублюючими педалями — інструктор завжди контролює ситуацію.</p>
+      </div>
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 48 48" fill="none"><rect x="8" y="6" width="32" height="36" rx="4" stroke="#1b1d22" stroke-width="2.2"/><line x1="14" y1="16" x2="34" y2="16" stroke="#1b1d22" stroke-width="2.2"/><line x1="14" y1="24" x2="34" y2="24" stroke="#1b1d22" stroke-width="2.2"/><line x1="14" y1="32" x2="26" y2="32" stroke="#1b1d22" stroke-width="2.2"/></svg>
+        <h3>Теорія в додатку</h3>
+        <p>Проходьте тести й дивіться відеоуроки з телефону в будь-який зручний час.</p>
+      </div>
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" stroke="#1b1d22" stroke-width="2.2"/><path d="M24 14V24L31 29" stroke="#1b1d22" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <h3>Гнучкий графік</h3>
+        <p>Заняття вранці, ввечері чи у вихідні — підлаштовуємось під вашу зайнятість.</p>
+      </div>
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 48 48" fill="none"><circle cx="18" cy="16" r="6" stroke="#1b1d22" stroke-width="2.2"/><path d="M6 40C6 31 11 27 18 27C25 27 30 31 30 40" stroke="#1b1d22" stroke-width="2.2" stroke-linecap="round"/><circle cx="34" cy="18" r="4" stroke="#1b1d22" stroke-width="2"/><path d="M28 40C28 33 31 30 36 30C41 30 44 33 44 40" stroke="#1b1d22" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>Персональний інструктор</h3>
+        <p>Один і той самий інструктор веде вас від першого заняття до іспиту.</p>
+      </div>
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 48 48" fill="none"><rect x="10" y="10" width="28" height="20" rx="3" stroke="#1b1d22" stroke-width="2.2"/><circle cx="24" cy="20" r="4" stroke="#1b1d22" stroke-width="2"/><path d="M17 38H31" stroke="#1b1d22" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <h3>Відеорозбір поїздок</h3>
+        <p>Реєстратор фіксує заняття — переглядаємо разом і аналізуємо помилки.</p>
+      </div>
+      <div class="feat-card reveal">
+        <svg class="feat-icon" viewBox="0 0 48 48" fill="none"><path d="M24 6L28 18H40L30 26L34 40L24 31L14 40L18 26L8 18H20L24 6Z" stroke="#1b1d22" stroke-width="2.2" stroke-linejoin="round"/></svg>
+        <h3>Безкоштовна перездача</h3>
+        <p>Якщо з першого разу не вийшло — повторюємо теорію без доплат.</p>
+      </div>
+    </div>
+
+    <div class="gauge-row">
+      <div class="gauge-card reveal">
+        <svg width="90" height="54" viewBox="0 0 90 54"><path d="M8 48A37 37 0 0 1 82 48" stroke="rgba(255,255,255,0.15)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 48A37 37 0 0 1 78 30" stroke="#d81f2a" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+        <div class="gauge-num">87%</div>
+        <div class="gauge-label">Здача з 1 разу</div>
+      </div>
+      <div class="gauge-card reveal">
+        <svg width="90" height="54" viewBox="0 0 90 54"><path d="M8 48A37 37 0 0 1 82 48" stroke="rgba(255,255,255,0.15)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 48A37 37 0 0 1 82 48" stroke="#d81f2a" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+        <div class="gauge-num">12 років</div>
+        <div class="gauge-label">Досвід роботи</div>
+      </div>
+      <div class="gauge-card reveal">
+        <svg width="90" height="54" viewBox="0 0 90 54"><path d="M8 48A37 37 0 0 1 82 48" stroke="rgba(255,255,255,0.15)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 48A37 37 0 0 1 60 15" stroke="#d81f2a" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+        <div class="gauge-num">1400+</div>
+        <div class="gauge-label">Випускників</div>
+      </div>
+      <div class="gauge-card reveal">
+        <svg width="90" height="54" viewBox="0 0 90 54"><path d="M8 48A37 37 0 0 1 82 48" stroke="rgba(255,255,255,0.15)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 48A37 37 0 0 1 20 18" stroke="#d81f2a" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+        <div class="gauge-num">6 авто</div>
+        <div class="gauge-label">У навчальному парку</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="instructors" id="instruktory">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Наша команда</p>
+        <h2>Інструктори, яким<br>довіряють учні</h2>
+      </div>
+      <p> портрет 4:5.</p>
+    </div>
+
+    <div class="instr-grid">
+      <div class="instr-card reveal">
+        <div class="instr-photo">
+          <span class="initials">ОК</span>
+          <span class="cam-tag"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8H8L10 5H14L16 8H20V19H4V8Z" stroke="white" stroke-width="1.6"/><circle cx="12" cy="13" r="3.4" stroke="white" stroke-width="1.6"/></svg>Фото</span>
+          <span class="instr-badge">Кат. B, C</span>
+        </div>
+        <div class="instr-info">
+          <h3>Вітьок</h3>
+          <p class="role">Старший інструктор · 12 років</p>
+          <div class="chip-row">
+            <span class="chip">Механіка</span>
+            <span class="chip">Впевненим водіям</span>
+            <span class="chip">Просто піздатий</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="instr-card reveal">
+        <div class="instr-photo">
+          <span class="initials">МГ</span>
+          <span class="cam-tag"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8H8L10 5H14L16 8H20V19H4V8Z" stroke="white" stroke-width="1.6"/><circle cx="12" cy="13" r="3.4" stroke="white" stroke-width="1.6"/></svg>Фото</span>
+          <span class="instr-badge">Кат. B</span>
+        </div>
+        <div class="instr-info">
+          <h3>Марина Гриценко</h3>
+          <p class="role">Інструктор · 8 років</p>
+          <div class="chip-row">
+            <span class="chip">Автомат</span>
+            <span class="chip">Для початківців</span>
+            <span class="chip">Терпляче</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="instr-card reveal">
+        <div class="instr-photo">
+          <span class="initials">ДС</span>
+          <span class="cam-tag"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8H8L10 5H14L16 8H20V19H4V8Z" stroke="white" stroke-width="1.6"/><circle cx="12" cy="13" r="3.4" stroke="white" stroke-width="1.6"/></svg>Фото</span>
+          <span class="instr-badge">Кат. B, A</span>
+        </div>
+        <div class="instr-info">
+          <h3>Дмитро Савчук</h3>
+          <p class="role">Головний інструктор · 15 років</p>
+          <div class="chip-row">
+            <span class="chip">Мотоцикли</span>
+            <span class="chip">Складні маневри</span>
+            <span class="chip">Місто</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="instr-card reveal">
+        <div class="instr-photo">
+          <span class="initials">ІБ</span>
+          <span class="cam-tag"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8H8L10 5H14L16 8H20V19H4V8Z" stroke="white" stroke-width="1.6"/><circle cx="12" cy="13" r="3.4" stroke="white" stroke-width="1.6"/></svg>Фото</span>
+          <span class="instr-badge">Кат. B</span>
+        </div>
+        <div class="instr-info">
+          <h3>Ірина Бондаренко</h3>
+          <p class="role">Інструктор · 6 років</p>
+          <div class="chip-row">
+            <span class="chip">Жінкам-учням</span>
+            <span class="chip">Автомат</span>
+            <span class="chip">Паркування</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fleet" id="avtopark">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Навчальний автопарк</p>
+        <h2>Сучасні авто<br>з подвійним керуванням</h2>
+      </div>
+      <p>Кожен автомобіль проходить щотижневий техогляд і обладнаний відеореєстратором.</p>
+    </div>
+
+    <div class="fleet-grid">
+      <div class="car-card reveal">
+        <div class="car-photo">
+          <span class="car-tag">МКПП</span>
+          <svg viewBox="0 0 200 100" fill="none"><path d="M20 70 L34 45 Q40 38 52 38 H150 Q162 38 168 48 L180 70 V80 H20 Z" stroke="#1b1d22" stroke-width="3" stroke-linejoin="round"/><circle cx="55" cy="80" r="12" stroke="#1b1d22" stroke-width="3"/><circle cx="150" cy="80" r="12" stroke="#1b1d22" stroke-width="3"/><line x1="60" y1="45" x2="55" y2="70" stroke="#1b1d22" stroke-width="2.4"/><line x1="95" y1="45" x2="95" y2="70" stroke="#1b1d22" stroke-width="2.4"/></svg>
+        </div>
+        <div class="car-info">
+          <h3>Renault Logan</h3>
+          <div class="car-specs">
+            <div>Коробка <b>Механіка</b></div>
+            <div>Категорія <b>B</b></div>
+            <div>Рік випуску <b>2022</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card reveal">
+        <div class="car-photo">
+          <span class="car-tag">АКПП</span>
+          <svg viewBox="0 0 200 100" fill="none"><path d="M18 68 L36 42 Q42 36 54 36 H148 Q160 36 166 46 L182 68 V78 H18 Z" stroke="#1b1d22" stroke-width="3" stroke-linejoin="round"/><circle cx="55" cy="78" r="12" stroke="#1b1d22" stroke-width="3"/><circle cx="148" cy="78" r="12" stroke="#1b1d22" stroke-width="3"/><line x1="62" y1="42" x2="56" y2="68" stroke="#1b1d22" stroke-width="2.4"/><line x1="98" y1="42" x2="98" y2="68" stroke="#1b1d22" stroke-width="2.4"/></svg>
+        </div>
+        <div class="car-info">
+          <h3>Skoda Octavia</h3>
+          <div class="car-specs">
+            <div>Коробка <b>Автомат</b></div>
+            <div>Категорія <b>B</b></div>
+            <div>Рік випуску <b>2023</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card reveal">
+        <div class="car-photo">
+          <span class="car-tag">МКПП</span>
+          <svg viewBox="0 0 200 100" fill="none"><path d="M20 70 L34 45 Q40 38 52 38 H150 Q162 38 168 48 L180 70 V80 H20 Z" stroke="#1b1d22" stroke-width="3" stroke-linejoin="round"/><circle cx="55" cy="80" r="12" stroke="#1b1d22" stroke-width="3"/><circle cx="150" cy="80" r="12" stroke="#1b1d22" stroke-width="3"/><line x1="60" y1="45" x2="55" y2="70" stroke="#1b1d22" stroke-width="2.4"/><line x1="95" y1="45" x2="95" y2="70" stroke="#1b1d22" stroke-width="2.4"/></svg>
+        </div>
+        <div class="car-info">
+          <h3>Volkswagen Golf</h3>
+          <div class="car-specs">
+            <div>Коробка <b>Механіка</b></div>
+            <div>Категорія <b>B</b></div>
+            <div>Рік випуску <b>2021</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card reveal">
+        <div class="car-photo">
+          <span class="car-tag">АКПП · Гібрид</span>
+          <svg viewBox="0 0 200 100" fill="none"><path d="M18 68 L36 42 Q42 36 54 36 H148 Q160 36 166 46 L182 68 V78 H18 Z" stroke="#1b1d22" stroke-width="3" stroke-linejoin="round"/><circle cx="55" cy="78" r="12" stroke="#1b1d22" stroke-width="3"/><circle cx="148" cy="78" r="12" stroke="#1b1d22" stroke-width="3"/><line x1="62" y1="42" x2="56" y2="68" stroke="#1b1d22" stroke-width="2.4"/><line x1="98" y1="42" x2="98" y2="68" stroke="#1b1d22" stroke-width="2.4"/></svg>
+        </div>
+        <div class="car-info">
+          <h3>Toyota Corolla</h3>
+          <div class="car-specs">
+            <div>Коробка <b>Автомат</b></div>
+            <div>Категорія <b>B</b></div>
+            <div>Рік випуску <b>2023</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="pro">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Як це працює</p>
+        <h2>Шлях від запису<br>до посвідчення</h2>
+      </div>
+      <p>Чотири кроки, які проходить кожен учень «КЕРМО» — по порядку і без зайвої бюрократії.</p>
+    </div>
+
+    <div class="process-line">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Запис і пробний урок</h3>
+        <p>Обираєте зручний час — і безкоштовно оцінюєте свій рівень з інструктором.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>Теорія в додатку</h3>
+        <p>Проходите курс правил дорожнього руху онлайн у власному темпі.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Практика на авто</h3>
+        <p>20–40 занять з персональним інструктором — місто, траса, паркування.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h3>Іспит та посвідчення</h3>
+        <p>Супроводжуємо на іспиті в сервісному центрі МВС до отримання прав.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="ciny">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Програми навчання</p>
+        <h2>Оберіть свій темп</h2>
+      </div>
+      <p>Усі пакети включають теорію, практику та супровід на іспиті.</p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <span class="price-tag">Стандарт</span>
+        <h3>База</h3>
+        <p class="price-desc">Для тих, хто вже трохи впевнений за кермом.</p>
+        <div class="price-amount">12 900 <span>грн</span></div>
+        <ul class="price-feat">
+          <li>Теорія в додатку</li>
+          <li>20 практичних занять</li>
+          <li>1 інструктор на весь курс</li>
+          <li>Супровід на іспиті</li>
+        </ul>
+        <a href="#kontakty" class="btn dark-ghost">Обрати програму</a>
+      </div>
+
+      <div class="price-card popular reveal">
+        <span class="price-tag">Найпопулярніша</span>
+        <h3>Впевнений старт</h3>
+        <p class="price-desc">Оптимальний баланс практики й ціни.</p>
+        <div class="price-amount">17 500 <span>грн</span></div>
+        <ul class="price-feat">
+          <li>Теорія в додатку</li>
+          <li>30 практичних занять</li>
+          <li>1 інструктор на весь курс</li>
+          <li>Відеорозбір кожного заняття</li>
+          <li>Безкоштовна перездача теорії</li>
+        </ul>
+        <a href="#kontakty" class="btn yellow">Обрати програму</a>
+      </div>
+
+      <div class="price-card reveal">
+        <span class="price-tag">Інтенсив</span>
+        <h3>З нуля до прав</h3>
+        <p class="price-desc">Для тих, хто ніколи не сідав за кермо.</p>
+        <div class="price-amount">23 900 <span>грн</span></div>
+        <ul class="price-feat">
+          <li>Теорія в додатку + офлайн заняття</li>
+          <li>45 практичних занять</li>
+          <li>Індивідуальний план навчання</li>
+          <li>Відеорозбір кожного заняття</li>
+          <li>Необмежена перездача теорії</li>
+        </ul>
+        <a href="#kontakty" class="btn dark-ghost">Обрати програму</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Відгуки</p>
+        <h2>Що кажуть наші учні</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>«Боялась керма більше десяти років. Інструкторка була настільки терпляча, що вже на п'ятому занятті я їхала містом сама».</p>
+        <div class="testi-who">
+          <div class="testi-avatar">НВ</div>
+          <div><b>Наталя В.</b><span>Здала з 1 разу</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>«Подобається, що можна дивитись теорію в додатку вночі, коли є час. Практику підлаштували під мій графік зміни».</p>
+        <div class="testi-who">
+          <div class="testi-avatar">РК</div>
+          <div><b>Роман К.</b><span>Категорія B</span></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>«Відеорозбір занять — топ фішка. Дивились разом з інструктором, де саме я гальмую різко, і швидко виправили звичку».</p>
+        <div class="testi-who">
+          <div class="testi-avatar">ЮС</div>
+          <div><b>Юлія С.</b><span>Здала з 1 разу</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="cta-banner reveal">
+    <div>
+      <h2>Готові сісти за кермо?</h2>
+      <p>Запишіться на безкоштовний пробний урок — оцінимо ваш рівень і підберемо інструктора.</p>
+    </div>
+    <a href="#kontakty" class="btn dark-ghost" style="background:#1b1d22; color:#fdfcf9; border-color:#1b1d22;">Записатись зараз</a>
+  </div>
+</section>
+
+<footer id="kontakty">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">У ВІТЬ<span>КА</span></div>
+        <p class="lead-small">Автошкола повного циклу: теорія, практика та супровід до отримання посвідчення водія.</p>
+      </div>
+      <div>
+        <h4>Навігація</h4>
+        <ul>
+          <li><a href="#perevagy">Переваги</a></li>
+          <li><a href="#instruktory">Інструктори</a></li>
+          <li><a href="#avtopark">Автопарк</a></li>
+          <li><a href="#ciny">Ціни</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакти</h4>
+        <ul>
+          <li><a href="tel:+380441234567">+38 (044) 123-45-67</a></li>
+          <li><a href="mailto:info@kermo.ua">info@kermo.ua</a></li>
+          <li><a href="#">вул. Незалежності, 42, Чернівці</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Графік</h4>
+        <ul>
+          <li>Пн–Пт: 08:00–20:00</li>
+          <li>Сб: 09:00–17:00</li>
+          <li>Нд: вихідний</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Автошкола «У ВІТЬКА». Усі права захищено.</span>
+      <span>Дизайн-макет · замініть фото та контакти на реальні</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const burger = document.getElementById('burger');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '64px';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = 'rgba(27,29,34,0.97)';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.padding = '20px 24px';
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
